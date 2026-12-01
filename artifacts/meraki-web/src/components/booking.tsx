@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Star, ShieldCheck, BadgeCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Shared booking.com-style primitives used across the marketplace. */
+/** Shared Meraki-green primitives used across the marketplace. */
 
 export const serviceImageMap: Record<string, string> = {
   "Home Cleaning": "/service-cleaning.jpg",
@@ -23,7 +23,7 @@ export function ratingLabel(score?: number | null): string {
   return "New";
 }
 
-/** Deep-blue numeric score square, white text — the booking.com signature. */
+/** Forest-green numeric score tile with white text. */
 export function RatingBadge({
   score,
   className,
@@ -38,7 +38,7 @@ export function RatingBadge({
   );
 }
 
-/** Label + review count on the left, blue score badge on the right. */
+/** Label + review count on the left, score tile on the right. */
 export function RatingRow({
   score,
   reviews,
@@ -116,7 +116,7 @@ export function TopRatedBadge({ className }: { className?: string }) {
   );
 }
 
-/** Small category / destination photo tile (booking.com "browse by" row). */
+/** Small category / area photo tile used in the "browse by" rows. */
 export function PhotoTile({
   image,
   title,

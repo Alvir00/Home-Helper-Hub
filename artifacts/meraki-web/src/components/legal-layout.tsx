@@ -18,9 +18,10 @@ export function LegalLayout({
 }) {
   return (
     <div className="container mx-auto max-w-3xl px-4 py-12">
-      <h1 className="mb-2 text-3xl font-bold tracking-tight">{title}</h1>
-      <p className="mb-8 text-sm text-muted-foreground">Last updated: {updated}</p>
-      <p className="mb-8 text-lg leading-relaxed text-foreground/90">{intro}</p>
+      <p className="eyebrow mb-4 text-center">Meraki · Legal</p>
+      <h1 className="section-title mb-3">{title}</h1>
+      <p className="mb-8 text-center text-sm text-muted-foreground">Last updated: {updated}</p>
+      <p className="body-lead mb-10">{intro}</p>
       <div className="space-y-8 text-[15px] leading-relaxed text-foreground/85 [&_h2]:mb-2 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_li]:ml-5 [&_li]:list-disc [&_li]:py-0 [&_p]:text-foreground/85 [&_ul]:space-y-1.5">
 
         {children}

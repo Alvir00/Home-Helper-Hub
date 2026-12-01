@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Clock, CheckCircle2, ArrowRight, Sparkles, Shirt, Home as HomeIcon } from "lucide-react";
 import { serviceImageMap, Price } from "@/components/booking";
+import { PageHero } from "@/components/page-hero";
 
 export default function Services() {
   const { data: services, isLoading } = useListServices({
@@ -12,14 +13,11 @@ export default function Services() {
 
   return (
     <div className="flex flex-col w-full">
-      <section className="bg-brand text-brand-foreground">
-        <div className="container mx-auto px-4 md:px-6 py-10 md:py-12">
-          <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">Services & hourly prices</h1>
-          <p className="mt-2 text-white/85 text-sm md:text-base max-w-2xl">
-            Professional cleaning and laundry, booked by the hour. All supplies included — the price you see is the price you pay.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Our services"
+        title="Services & hourly prices"
+        description="Professional cleaning and laundry, booked by the hour. All supplies included — the price you see is the price you pay."
+      />
 
       <div className="container mx-auto px-4 md:px-6 py-8 md:py-10">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

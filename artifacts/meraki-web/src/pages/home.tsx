@@ -142,18 +142,29 @@ export default function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* ── Blue booking hero ── */}
-      <section className="bg-brand text-brand-foreground">
-        <div className="container mx-auto px-4 md:px-6 pt-12 pb-16 md:pt-16 md:pb-20">
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight max-w-3xl leading-tight">
-            Home help in Addis Ababa, booked in minutes.
+      {/* ── Centered hero: eyebrow, oversized headline, two pill CTAs ── */}
+      <section className="bg-background">
+        <div className="container mx-auto px-4 md:px-6 pt-14 pb-12 md:pt-20 md:pb-16 text-center">
+          <p className="eyebrow mb-6">Home help, sorted</p>
+          <h1 className="display-title mx-auto max-w-4xl">
+            A cleaner home.<br className="hidden sm:block" /> More time for you.
           </h1>
-          <p className="mt-3 text-base md:text-lg text-white/85 max-w-2xl">
-            Verified cleaners and laundry pros at transparent hourly rates
-            {minPrice !== null ? <> — from <span className="font-bold text-deal">ETB {minPrice}/hr</span></> : null}.
+          <p className="body-lead mt-6">
+            Verified cleaners and laundry pros across Addis Ababa, at clear hourly rates
+            {minPrice !== null ? <> from <span className="font-semibold text-primary">ETB {minPrice}/hr</span></> : null}.
             Pay after the job is done.
           </p>
-          <div className="mt-8 max-w-5xl">
+          <div className="mx-auto mt-9 flex w-full max-w-md flex-col gap-3">
+            <Link href="/book">
+              <Button variant="dark" size="lg" className="w-full">
+                Book a cleaning <ArrowRight className="h-5 w-5" />
+              </Button>
+            </Link>
+            <Link href="/workers">
+              <Button variant="outline" size="lg" className="w-full">Browse helpers</Button>
+            </Link>
+          </div>
+          <div className="mx-auto mt-12 max-w-5xl text-left">
             <SearchWidget />
           </div>
         </div>
@@ -182,8 +193,11 @@ export default function Home() {
       {/* ── Browse by service ── */}
       <section className="py-10 md:py-12">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-1">Browse by service</h2>
-          <p className="text-sm text-muted-foreground mb-5">Pick a service and see live hourly prices.</p>
+          <p className="eyebrow mb-3 text-center">What can we help with?</p>
+          <h2 className="section-title">Browse by service</h2>
+          <p className="mx-auto mt-3 mb-7 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
+            Pick a service and see live hourly prices.
+          </p>
           <div className="flex gap-4 overflow-x-auto pb-2">
             {servicesLoading
               ? Array(5).fill(0).map((_, i) => <Skeleton key={i} className="h-40 min-w-[150px] flex-1 rounded-lg" />)
@@ -203,12 +217,13 @@ export default function Home() {
       {/* ── Top-rated helpers (booking-style list cards) ── */}
       <section className="py-10 md:py-12 bg-muted/60">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-end justify-between mb-5">
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight">Top-rated helpers near you</h2>
-              <p className="text-sm text-muted-foreground">Rated by real customers across Addis Ababa.</p>
-            </div>
-            <Link href="/workers" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          <div className="mb-7 text-center">
+            <p className="eyebrow mb-3">Meet the team</p>
+            <h2 className="section-title">Top-rated helpers near you</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+              Rated by real customers across Addis Ababa.
+            </p>
+            <Link href="/workers" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
               See all helpers <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -270,8 +285,11 @@ export default function Home() {
       {/* ── Popular neighborhoods ── */}
       <section className="py-10 md:py-12">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-1">Popular areas in Addis Ababa</h2>
-          <p className="text-sm text-muted-foreground mb-5">Helpers available across the city.</p>
+          <p className="eyebrow mb-3 text-center">Where we work</p>
+          <h2 className="section-title">Popular areas in Addis Ababa</h2>
+          <p className="mx-auto mt-3 mb-7 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
+            Helpers available across the city.
+          </p>
           <div className="flex gap-4 overflow-x-auto pb-2">
             <PhotoTile image="/hero-interior.jpg" title="Bole" subtitle="Cleaning · Laundry" href="/workers" />
             <PhotoTile image="/service-cleaning.jpg" title="Kazanchis" subtitle="Cleaning · Laundry" href="/workers" />
@@ -286,12 +304,13 @@ export default function Home() {
       {/* ── Save with a plan ── */}
       <section className="py-10 md:py-12 bg-muted/60">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-end justify-between mb-5">
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight">Save with a monthly plan</h2>
-              <p className="text-sm text-muted-foreground">Regular bookings at a discounted rate.</p>
-            </div>
-            <Link href="/plans" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          <div className="mb-7 text-center">
+            <p className="eyebrow mb-3">Save more</p>
+            <h2 className="section-title">Save with a monthly plan</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+              Regular bookings at a discounted rate.
+            </p>
+            <Link href="/plans" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
               Compare plans <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -315,11 +334,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Why book with Meraki ── */}
-      <section className="py-10 md:py-14">
+      {/* ── Dark forest statement section ── */}
+      <section className="dark-section py-14 md:py-16">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-6">Why book with Meraki?</h2>
-          <div className="grid sm:grid-cols-3 gap-6">
+          <p className="eyebrow mb-4 text-center text-[#BFEBD4]">Why Meraki</p>
+          <h2 className="section-title text-white">Cleaning you can count on.</h2>
+          <div className="mt-10 grid sm:grid-cols-3 gap-8">
             {[
               { icon: ShieldCheck, title: "Every helper is vetted", desc: "In-person interview and background check before anyone joins. Ratings after every visit." },
               { icon: CalendarCheck2, title: "Flexible & free to change", desc: "Book for today or next month. Reschedule or cancel free up to 24 hours before." },
@@ -327,15 +347,18 @@ export default function Home() {
             ].map((f) => {
               const Icon = f.icon;
               return (
-                <div key={f.title} className="flex gap-3">
-                  <Icon className="h-6 w-6 text-primary shrink-0" />
-                  <div>
-                    <h3 className="font-semibold mb-1">{f.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-                  </div>
+                <div key={f.title} className="text-center sm:text-left">
+                  <Icon className="mx-auto mb-3 h-7 w-7 text-cta sm:mx-0" />
+                  <h3 className="mb-1 font-semibold text-white">{f.title}</h3>
+                  <p className="text-sm leading-relaxed text-white/70">{f.desc}</p>
                 </div>
               );
             })}
+          </div>
+          <div className="mt-11 flex justify-center">
+            <Link href="/book">
+              <Button size="lg">Book a cleaning <ArrowRight className="h-5 w-5" /></Button>
+            </Link>
           </div>
         </div>
       </section>

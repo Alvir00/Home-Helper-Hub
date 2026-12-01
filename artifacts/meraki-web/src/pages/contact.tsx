@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, Clock, MessageCircleQuestion } from "lucide-react"
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { PageHero } from "@/components/page-hero";
 
 const FAQS = [
   {
@@ -29,12 +30,13 @@ const FAQS = [
 
 export default function Contact() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-12">
-      <h1 className="mb-2 text-3xl font-bold tracking-tight">Contact us</h1>
-      <p className="mb-8 max-w-2xl text-muted-foreground">
-        Real people, based in Addis Ababa. We answer every message within one working day.
-      </p>
-
+    <>
+      <PageHero
+        eyebrow="Get in touch"
+        title="Contact us"
+        description="Real people, based in Addis Ababa. We answer every message within one working day."
+      />
+      <div className="container mx-auto max-w-4xl px-4 py-12">
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
         <Card>
           <CardContent className="flex gap-4 p-5">
@@ -121,6 +123,7 @@ export default function Contact() {
           </Link>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

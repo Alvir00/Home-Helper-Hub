@@ -30,6 +30,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { CalendarIcon, ArrowRight, ArrowLeft, CalendarCheck2 } from "lucide-react";
+import { PageHero } from "@/components/page-hero";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { serviceImageMap, RatingBadge, Price } from "@/components/booking";
 
@@ -169,30 +170,26 @@ export default function Book() {
 
   return (
     <>
-      {/* Blue booking header with step progress */}
-      <section className="bg-brand text-brand-foreground">
-        <div className="container mx-auto px-4 md:px-6 py-8">
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">Book a service</h1>
-          <p className="mt-1 text-sm text-white/85">Three quick steps. Pay after the job is done.</p>
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            {STEPS.map((s, i) => (
-              <div key={s.n} className="flex items-center gap-2">
-                <div className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-semibold",
-                  step >= s.n ? "bg-white text-brand" : "bg-white/15 text-white/80"
-                )}>
-                  <span className={cn(
-                    "flex h-5 w-5 items-center justify-center rounded-sm text-xs font-bold",
-                    step >= s.n ? "bg-brand text-white" : "bg-white/25 text-white"
-                  )}>{s.n}</span>
-                  {s.label}
-                </div>
-                {i < STEPS.length - 1 && <div className="h-px w-6 bg-white/30" />}
+      {/* Booking header with step progress */}
+      <PageHero eyebrow="Book a service" title="Three quick steps to a cleaner home" description="Pick a service, choose a helper and a time. Pay after the job is done.">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {STEPS.map((s, i) => (
+            <div key={s.n} className="flex items-center gap-2">
+              <div className={cn(
+                "flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium",
+                step >= s.n ? "bg-brand text-white" : "bg-accent text-primary"
+              )}>
+                <span className={cn(
+                  "flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold",
+                  step >= s.n ? "bg-cta text-cta-foreground" : "bg-background/80 text-primary"
+                )}>{s.n}</span>
+                {s.label}
               </div>
-            ))}
-          </div>
+              {i < STEPS.length - 1 && <div className="h-px w-6 bg-border" />}
+            </div>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       <div className="container mx-auto px-4 md:px-6 py-8 pb-32 max-w-5xl">
         <div className="grid md:grid-cols-3 gap-6 items-start">

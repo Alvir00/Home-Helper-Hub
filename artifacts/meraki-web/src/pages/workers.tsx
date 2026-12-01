@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { MapPin, SlidersHorizontal, ArrowRight } from "lucide-react";
 import { RatingRow, Price, VerifiedBadge, TopRatedBadge } from "@/components/booking";
+import { PageHero } from "@/components/page-hero";
 
 export default function Workers() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -30,18 +31,11 @@ export default function Workers() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Blue results header */}
-      <section className="bg-brand text-brand-foreground">
-        <div className="container mx-auto px-4 md:px-6 py-10 md:py-12">
-          <h1 className="text-2xl md:text-4xl font-extrabold tracking-tight">
-            Home help professionals{area ? ` in ${area}` : " in Addis Ababa"}
-          </h1>
-          <p className="mt-2 text-white/85 text-sm md:text-base">
-            {isLoading ? "Loading helpers…" : `${approved.length} verified helper${approved.length === 1 ? "" : "s"} available`}
-            {area ? " · showing city-wide results" : ""}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="The team"
+        title={`Home help professionals${area ? ` in ${area}` : " in Addis Ababa"}`}
+        description={isLoading ? "Loading helpers…" : `${approved.length} verified helper${approved.length === 1 ? "" : "s"} available${area ? " · showing city-wide results" : ""}`}
+      />
 
       {/* Filter bar */}
       <div className="border-b border-border bg-background sticky top-16 z-30">
