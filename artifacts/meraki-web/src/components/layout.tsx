@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Menu, X, HelpCircle } from "lucide-react";
+import { NotificationBell } from "@/components/notification-bell";
 import { useState } from "react";
 
 const nav = [
@@ -92,6 +93,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </nav>
 
             <div className="flex items-center gap-2">
+              <NotificationBell />
               {isAuthenticated ? (
                 <>
                   <Button

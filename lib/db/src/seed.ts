@@ -7,6 +7,7 @@ import {
   subscriptionPlansTable,
   bookingsTable,
   reviewsTable,
+  couponsTable,
 } from "./schema";
 import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
@@ -49,11 +50,11 @@ async function seed() {
   const seedDemo = !isProduction || process.env.SEED_DEMO_DATA === "1";
 
   const services = [
-    { name: "Home Cleaning", description: "Full home deep cleaning service — floors, bathrooms, kitchen, and living areas", pricePerHour: 150, durationHours: 3, category: "cleaning" as const },
-    { name: "Kitchen Cleaning", description: "Thorough kitchen cleaning including stovetop, sink, cabinets, and appliances", pricePerHour: 100, durationHours: 2, category: "cleaning" as const },
-    { name: "Laundry & Ironing", description: "Wash, dry, fold, and iron your clothes with care", pricePerHour: 80, durationHours: 2, category: "laundry" as const },
-    { name: "Combined Home & Laundry", description: "Complete home cleaning plus laundry — our most popular package", pricePerHour: 200, durationHours: 4, category: "combined" as const },
-    { name: "Bedroom Deep Clean", description: "Deep clean for bedrooms including dusting, vacuuming, and linen change", pricePerHour: 120, durationHours: 2, category: "cleaning" as const },
+    { name: "Home Cleaning", nameAm: "የቤት ጽዳት", description: "Full home deep cleaning service — floors, bathrooms, kitchen, and living areas", descriptionAm: "ሙሉ የቤት ጽዳት አገልግሎት", pricePerHour: 150, durationHours: 3, category: "cleaning" as const, imageUrl: "/service-cleaning.jpg" },
+    { name: "Kitchen Cleaning", nameAm: "የወጥ ቤት ጽዳት", description: "Thorough kitchen cleaning including stovetop, sink, cabinets, and appliances", descriptionAm: "የወጥ ቤትዎን ሙሉ ጽዳት", pricePerHour: 100, durationHours: 2, category: "kitchen" as const, imageUrl: "/service-kitchen.jpg" },
+    { name: "Laundry & Ironing", nameAm: "ልብስ ማጠብና ማለስ", description: "Wash, dry, fold, and iron your clothes with care", descriptionAm: "ልብሶችዎን በጥንቃቄ ማጠብና ማለስ", pricePerHour: 80, durationHours: 2, category: "laundry" as const, imageUrl: "/service-laundry.jpg" },
+    { name: "Combined Home & Laundry", nameAm: "የቤትና የልብስ አገልግሎት", description: "Complete home cleaning plus laundry — our most popular package", descriptionAm: "የቤት ጽዳት እና የልብስ አገልግሎት", pricePerHour: 200, durationHours: 4, category: "cleaning" as const, imageUrl: "/service-combined.jpg" },
+    { name: "Bedroom Deep Clean", nameAm: "የመኝታ ክፍል ጥልቅ ጽዳት", description: "Deep clean for bedrooms including dusting, vacuuming, and linen change", descriptionAm: "የመኝታ ክፍልዎን ጥልቅ ጽዳት", pricePerHour: 120, durationHours: 2, category: "cleaning" as const, imageUrl: "/service-bedroom.jpg" },
   ];
 
   const insertedServices: Array<{ id: number; name: string }> = [];
@@ -68,6 +69,24 @@ async function seed() {
     }
   }
   console.log(`  Services: ${insertedServices.length} ready`);
+
+  // A starter coupon so promotions can be exercised locally without admin setup.
+  const couponExists = await db.select({ id: couponsTable.id })
+    .from(couponsTable).where(eq(couponsTable.code, "MERAKI10")).limit(1);
+  if (couponExists.length === 0) {
+    await db.insert(couponsTable).values({
+      code: "MERAKI10",
+      discountType: "percentage",
+      discountValue: 10,
+      maxDiscount: 500,
+      minOrderAmount: 200,
+      usageLimit: 1000,
+      validUntil: new Date(Date.now() + 365 * 864e5),
+      isActive: true,
+      applicableServices: [],
+    });
+  }
+  console.log("  Coupon: MERAKI10 ready");
 
   if (seedDemo) {
     // Demo customers so seeded bookings/reviews have a real author.

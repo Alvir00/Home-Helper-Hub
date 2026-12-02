@@ -35,6 +35,8 @@ ok "readyz returns ok (database reachable)"
 SERVICES="$(curl -fsS "$API/services")"
 [ "$(echo "$SERVICES" | jq 'length > 0')" = "true" ] || fail "no services returned"
 ok "services list is populated"
+[ "$(echo "$SERVICES" | jq '.[0] | has("minHours") and has("imageUrl")')" = "true" ] || fail "service marketplace fields"
+ok "services expose marketplace fields"
 
 WORKERS="$(curl -fsS "$API/workers")"
 [ "$(echo "$WORKERS" | jq '.workers | length > 0')" = "true" ] || fail "no workers returned"
@@ -63,11 +65,15 @@ ok "session cookie authenticates /users/me"
 SCHEDULED="$(node -e 'const d = new Date(Date.now() + (200 + Math.floor(Math.random() * 60)) * 864e5); d.setUTCHours(8 + Math.floor(Math.random() * 9), 0, 0, 0); console.log(d.toISOString())')"
 BOOKING="$(curl -fsS -b "$JAR" \
   -H 'Content-Type: application/json' \
-  -d "{\"workerId\":$WORKER_ID,\"serviceId\":$SERVICE_ID,\"scheduledDate\":\"$SCHEDULED\",\"address\":\"Bole, smoke test address\",\"notes\":\"smoke-test\"}" \
+  -d "{\"workerId\":$WORKER_ID,\"serviceId\":$SERVICE_ID,\"scheduledDate\":\"$SCHEDULED\",\"hours\":2,\"scheduledTime\":\"10:00\",\"area\":\"Bole\",\"paymentMethod\":\"cash\",\"couponCode\":\"MERAKI10\",\"address\":\"Bole, smoke test address\",\"notes\":\"smoke-test\"}" \
   "$API/bookings")"
 BOOKING_ID="$(echo "$BOOKING" | jq -r .id)"
 [ "$(echo "$BOOKING" | jq -r .status)" = "pending" ] || fail "new booking status"
 ok "booking created (#$BOOKING_ID)"
+[ "$(echo "$BOOKING" | jq 'has("bookingNumber") and .discountAmount > 0 and .totalPrice > 0')" = "true" ] || fail "booking totals/coupon fields"
+ok "booking has number, discount and total"
+[ "$(curl -fsS -b "$JAR" "$API/notifications" | jq '.unreadCount > 0')" = "true" ] || fail "booking notification"
+ok "booking created a notification"
 
 [ "$(curl -fsS -b "$JAR" "$API/bookings" | jq --argjson id "$BOOKING_ID" '[.bookings[] | select(.id == $id)] | length')" = "1" ] \
   || fail "booking missing from list"
@@ -75,10 +81,10 @@ ok "booking appears in the household list"
 
 CANCELLED="$(curl -fsS -b "$JAR" -X PATCH \
   -H 'Content-Type: application/json' \
-  -d '{"status":"cancelled"}' \
+  -d '{"status":"cancelled","cancellationReason":"Smoke test"}' \
   "$API/bookings/$BOOKING_ID")"
 [ "$(echo "$CANCELLED" | jq -r .status)" = "cancelled" ] || fail "booking cancellation"
-ok "booking cancelled"
+ok "booking cancelled with reason"
 
 # ── Authorisation boundaries ─────────────────────────────────────────────────
 [ "$(curl -s -o /dev/null -w '%{http_code}' "$API/bookings")" = "401" ] || fail "unauthenticated booking list"

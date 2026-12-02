@@ -5,3 +5,5 @@ export * from "./bookings";
 export * from "./subscriptions";
 export * from "./auth";
 export * from "./passwordResets";
+export * from "./coupons";
+export * from "./notifications";

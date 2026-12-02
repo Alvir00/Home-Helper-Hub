@@ -29,7 +29,7 @@ export const RegisterBody = zod.object({
   "password": zod.string().min(registerBodyPasswordMin),
   "phone": zod.string().optional(),
   "address": zod.string().optional(),
-  "role": zod.enum(['household', 'admin']).default(registerBodyRoleDefault)
+  "role": zod.enum(['household', 'provider', 'admin']).default(registerBodyRoleDefault)
 })
 
 
@@ -49,7 +49,7 @@ export const LoginResponse = zod.object({
   "email": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
-  "role": zod.enum(['household', 'admin']),
+  "role": zod.enum(['household', 'provider', 'admin']),
   "createdAt": zod.coerce.date()
 })
 })
@@ -149,7 +149,7 @@ export const GetMeResponse = zod.object({
   "email": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
-  "role": zod.enum(['household', 'admin']),
+  "role": zod.enum(['household', 'provider', 'admin']),
   "createdAt": zod.coerce.date()
 })
 
@@ -170,7 +170,7 @@ export const UpdateMeResponse = zod.object({
   "email": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
-  "role": zod.enum(['household', 'admin']),
+  "role": zod.enum(['household', 'provider', 'admin']),
   "createdAt": zod.coerce.date()
 })
 
@@ -184,8 +184,17 @@ export const ListServicesResponseItem = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })
 export const ListServicesResponse = zod.array(ListServicesResponseItem)
 
@@ -203,8 +212,17 @@ export const GetServiceResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })
 
 
@@ -238,8 +256,17 @@ export const ListWorkersResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 })),
@@ -270,8 +297,17 @@ export const GetWorkerResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 })
@@ -305,7 +341,7 @@ export const listBookingsQueryLimitDefault = 20;
 export const listBookingsQueryOffsetDefault = 0;
 
 export const ListBookingsQueryParams = zod.object({
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']).optional(),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']).optional(),
   "limit": zod.coerce.number().default(listBookingsQueryLimitDefault),
   "offset": zod.coerce.number().default(listBookingsQueryOffsetDefault)
 })
@@ -334,8 +370,17 @@ export const ListBookingsResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 }),
@@ -345,13 +390,30 @@ export const ListBookingsResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 }),
   "scheduledDate": zod.coerce.date(),
   "address": zod.string(),
   "notes": zod.string().nullish(),
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']),
+  "bookingNumber": zod.string().nullish(),
+  "scheduledTime": zod.string().nullish(),
+  "area": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish(),
+  "paymentStatus": zod.string().nullish(),
+  "couponCode": zod.string().nullish(),
+  "baseAmount": zod.number().nullish(),
+  "discountAmount": zod.number().nullish(),
   "totalPrice": zod.number(),
   "review": zod.object({
   "id": zod.number(),
@@ -369,11 +431,23 @@ export const ListBookingsResponse = zod.object({
 /**
  * @summary Create a new booking
  */
+export const createBookingBodyHoursMax = 24;
+
+
+
 export const CreateBookingBody = zod.object({
   "workerId": zod.number(),
   "serviceId": zod.number(),
   "scheduledDate": zod.coerce.date(),
+  "hours": zod.number().min(1).max(createBookingBodyHoursMax).optional(),
+  "scheduledTime": zod.string().optional(),
+  "bookingType": zod.enum(['instant', 'scheduled']).optional(),
   "address": zod.string(),
+  "area": zod.string().optional(),
+  "latitude": zod.number().optional(),
+  "longitude": zod.number().optional(),
+  "paymentMethod": zod.enum(['cash', 'wallet']).optional(),
+  "couponCode": zod.string().optional(),
   "notes": zod.string().optional()
 })
 
@@ -408,8 +482,17 @@ export const GetBookingResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 }),
@@ -419,13 +502,30 @@ export const GetBookingResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 }),
   "scheduledDate": zod.coerce.date(),
   "address": zod.string(),
   "notes": zod.string().nullish(),
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']),
+  "bookingNumber": zod.string().nullish(),
+  "scheduledTime": zod.string().nullish(),
+  "area": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish(),
+  "paymentStatus": zod.string().nullish(),
+  "couponCode": zod.string().nullish(),
+  "baseAmount": zod.number().nullish(),
+  "discountAmount": zod.number().nullish(),
   "totalPrice": zod.number(),
   "review": zod.object({
   "id": zod.number(),
@@ -446,7 +546,7 @@ export const UpdateBookingStatusParams = zod.object({
 })
 
 export const UpdateBookingStatusBody = zod.object({
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled'])
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed'])
 })
 
 export const updateBookingStatusResponseReviewRatingMax = 5;
@@ -472,8 +572,17 @@ export const UpdateBookingStatusResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 }),
@@ -483,13 +592,30 @@ export const UpdateBookingStatusResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 }),
   "scheduledDate": zod.coerce.date(),
   "address": zod.string(),
   "notes": zod.string().nullish(),
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']),
+  "bookingNumber": zod.string().nullish(),
+  "scheduledTime": zod.string().nullish(),
+  "area": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish(),
+  "paymentStatus": zod.string().nullish(),
+  "couponCode": zod.string().nullish(),
+  "baseAmount": zod.number().nullish(),
+  "discountAmount": zod.number().nullish(),
   "totalPrice": zod.number(),
   "review": zod.object({
   "id": zod.number(),
@@ -595,8 +721,17 @@ export const GetDashboardSummaryResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 }),
@@ -606,13 +741,30 @@ export const GetDashboardSummaryResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 }),
   "scheduledDate": zod.coerce.date(),
   "address": zod.string(),
   "notes": zod.string().nullish(),
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']),
+  "bookingNumber": zod.string().nullish(),
+  "scheduledTime": zod.string().nullish(),
+  "area": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish(),
+  "paymentStatus": zod.string().nullish(),
+  "couponCode": zod.string().nullish(),
+  "baseAmount": zod.number().nullish(),
+  "discountAmount": zod.number().nullish(),
   "totalPrice": zod.number(),
   "review": zod.object({
   "id": zod.number(),
@@ -662,8 +814,17 @@ export const GetDashboardSummaryResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 }),
@@ -673,13 +834,30 @@ export const GetDashboardSummaryResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 }),
   "scheduledDate": zod.coerce.date(),
   "address": zod.string(),
   "notes": zod.string().nullish(),
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']),
+  "bookingNumber": zod.string().nullish(),
+  "scheduledTime": zod.string().nullish(),
+  "area": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish(),
+  "paymentStatus": zod.string().nullish(),
+  "couponCode": zod.string().nullish(),
+  "baseAmount": zod.number().nullish(),
+  "discountAmount": zod.number().nullish(),
   "totalPrice": zod.number(),
   "review": zod.object({
   "id": zod.number(),
@@ -739,7 +917,7 @@ export const listAllBookingsQueryLimitDefault = 20;
 export const listAllBookingsQueryOffsetDefault = 0;
 
 export const ListAllBookingsQueryParams = zod.object({
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']).optional(),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']).optional(),
   "limit": zod.coerce.number().default(listAllBookingsQueryLimitDefault),
   "offset": zod.coerce.number().default(listAllBookingsQueryOffsetDefault)
 })
@@ -768,8 +946,17 @@ export const ListAllBookingsResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 }),
@@ -779,13 +966,30 @@ export const ListAllBookingsResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 }),
   "scheduledDate": zod.coerce.date(),
   "address": zod.string(),
   "notes": zod.string().nullish(),
-  "status": zod.enum(['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']),
+  "status": zod.enum(['pending', 'confirmed', 'assigned', 'in_progress', 'completed', 'cancelled', 'disputed']),
+  "bookingNumber": zod.string().nullish(),
+  "scheduledTime": zod.string().nullish(),
+  "area": zod.string().nullish(),
+  "paymentMethod": zod.string().nullish(),
+  "paymentStatus": zod.string().nullish(),
+  "couponCode": zod.string().nullish(),
+  "baseAmount": zod.number().nullish(),
+  "discountAmount": zod.number().nullish(),
   "totalPrice": zod.number(),
   "review": zod.object({
   "id": zod.number(),
@@ -818,7 +1022,7 @@ export const ListAllUsersResponse = zod.object({
   "email": zod.string(),
   "phone": zod.string().nullish(),
   "address": zod.string().nullish(),
-  "role": zod.enum(['household', 'admin']),
+  "role": zod.enum(['household', 'provider', 'admin']),
   "createdAt": zod.coerce.date(),
   "bookingCount": zod.number()
 })),
@@ -855,8 +1059,17 @@ export const ListAllWorkersResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 })),
@@ -907,8 +1120,17 @@ export const UpdateWorkerInfoResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 })
@@ -941,8 +1163,17 @@ export const UpdateWorkerStatusResponse = zod.object({
   "description": zod.string(),
   "pricePerHour": zod.number(),
   "durationHours": zod.number(),
-  "category": zod.enum(['cleaning', 'laundry', 'combined']),
-  "iconUrl": zod.string().nullish()
+  "category": zod.enum(['cleaning', 'laundry', 'kitchen', 'bathroom', 'coffee', 'glass', 'combined']),
+  "iconUrl": zod.string().nullish(),
+  "nameAm": zod.string().nullish(),
+  "descriptionAm": zod.string().nullish(),
+  "imageUrl": zod.string().nullish(),
+  "pricingType": zod.string().nullish(),
+  "basePrice": zod.number().nullish(),
+  "estimatedDurationMinutes": zod.number().nullish(),
+  "minHours": zod.number().nullish(),
+  "isActive": zod.boolean().nullish(),
+  "sortOrder": zod.number().nullish()
 })),
   "createdAt": zod.coerce.date()
 })

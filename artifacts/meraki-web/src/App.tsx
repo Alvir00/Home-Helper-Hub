@@ -32,6 +32,7 @@ import AdminUsers from "@/pages/admin-users";
 import AdminApplications from "@/pages/admin-applications";
 import Profile from "@/pages/profile";
 import NotFound from "@/pages/not-found";
+import BookingConfirmation from "@/pages/booking-confirmation";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -62,6 +63,19 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/contact" component={Contact} />
 
+        {/* Mobile-first customer app (same screens under /app) */}
+        <Route path="/app" component={Home} />
+        <Route path="/app/services" component={Services} />
+        <Route path="/app/workers" component={Workers} />
+        <Route path="/app/workers/:id" component={WorkerDetail} />
+        <Route path="/app/plans" component={Plans} />
+        <Route path="/app/book" component={Book} />
+        <Route path="/app/booking-confirmed/:id" component={BookingConfirmation} />
+        <Route path="/app/become-a-helper" component={BecomeAHelper} />
+        <Route path="/app/contact" component={Contact} />
+        <Route path="/app/terms" component={Terms} />
+        <Route path="/app/privacy" component={Privacy} />
+
         {/* Protected Household Routes */}
         <Route path="/dashboard">
           {() => <ProtectedRoute><Dashboard /></ProtectedRoute>}
@@ -73,6 +87,19 @@ function Router() {
           {() => <ProtectedRoute><BookingDetail /></ProtectedRoute>}
         </Route>
         <Route path="/profile">
+          {() => <ProtectedRoute><Profile /></ProtectedRoute>}
+        </Route>
+
+        <Route path="/app/dashboard">
+          {() => <ProtectedRoute><Dashboard /></ProtectedRoute>}
+        </Route>
+        <Route path="/app/bookings">
+          {() => <ProtectedRoute><Bookings /></ProtectedRoute>}
+        </Route>
+        <Route path="/app/bookings/:id">
+          {() => <ProtectedRoute><BookingDetail /></ProtectedRoute>}
+        </Route>
+        <Route path="/app/profile">
           {() => <ProtectedRoute><Profile /></ProtectedRoute>}
         </Route>
 

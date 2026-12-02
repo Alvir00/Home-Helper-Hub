@@ -12,5 +12,9 @@ export type ServiceCategory = typeof ServiceCategory[keyof typeof ServiceCategor
 export const ServiceCategory = {
   cleaning: 'cleaning',
   laundry: 'laundry',
+  kitchen: 'kitchen',
+  bathroom: 'bathroom',
+  coffee: 'coffee',
+  glass: 'glass',
   combined: 'combined',
 } as const;

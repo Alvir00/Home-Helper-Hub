@@ -15,4 +15,13 @@ export interface Service {
   durationHours: number;
   category: ServiceCategory;
   iconUrl?: string | null;
+  nameAm?: string | null;
+  descriptionAm?: string | null;
+  imageUrl?: string | null;
+  pricingType?: string | null;
+  basePrice?: number | null;
+  estimatedDurationMinutes?: number | null;
+  minHours?: number | null;
+  isActive?: boolean | null;
+  sortOrder?: number | null;
 }

@@ -19,6 +19,14 @@ export interface Booking {
   address: string;
   notes?: string | null;
   status: BookingStatus;
+  bookingNumber?: string | null;
+  scheduledTime?: string | null;
+  area?: string | null;
+  paymentMethod?: string | null;
+  paymentStatus?: string | null;
+  couponCode?: string | null;
+  baseAmount?: number | null;
+  discountAmount?: number | null;
   totalPrice: number;
   review?: Review | null;
   createdAt: Date;

@@ -9,6 +9,8 @@ import bookingsRouter from "./bookings";
 import subscriptionsRouter from "./subscriptions";
 import dashboardRouter from "./dashboard";
 import workerApplicationsRouter from "./workerApplications";
+import notificationsRouter from "./notifications";
+import couponsRouter from "./coupons";
 
 const router: IRouter = Router();
 
@@ -22,5 +24,7 @@ router.use(bookingsRouter);
 router.use(subscriptionsRouter);
 router.use(dashboardRouter);
 router.use(workerApplicationsRouter);
+router.use(notificationsRouter);
+router.use(couponsRouter);
 
 export default router;

@@ -10,22 +10,28 @@
 export type BookingStatusValue =
   | "pending"
   | "confirmed"
+  | "assigned"
   | "in_progress"
   | "completed"
-  | "cancelled";
+  | "cancelled"
+  | "disputed";
 
 /** Statuses that still hold a worker's time slot. */
 export const ACTIVE_BOOKING_STATUSES: BookingStatusValue[] = [
   "pending",
   "confirmed",
+  "assigned",
   "in_progress",
+  "disputed",
 ];
 
 /** Statuses an administrator may move a booking to, keyed by current status. */
 const ADMIN_TRANSITIONS: Record<BookingStatusValue, BookingStatusValue[]> = {
-  pending: ["confirmed", "cancelled"],
-  confirmed: ["in_progress", "cancelled"],
-  in_progress: ["completed", "cancelled"],
+  pending: ["confirmed", "assigned", "cancelled"],
+  confirmed: ["assigned", "in_progress", "cancelled"],
+  assigned: ["in_progress", "cancelled"],
+  in_progress: ["completed", "disputed", "cancelled"],
+  disputed: ["completed", "cancelled"],
   // Terminal states: reopening a delivered or cancelled job would corrupt
   // worker statistics, so those require a new booking.
   completed: [],
@@ -39,9 +45,11 @@ const ADMIN_TRANSITIONS: Record<BookingStatusValue, BookingStatusValue[]> = {
 const HOUSEHOLD_TRANSITIONS: Record<BookingStatusValue, BookingStatusValue[]> = {
   pending: ["cancelled"],
   confirmed: ["cancelled"],
+  assigned: ["cancelled"],
   in_progress: [],
   completed: [],
   cancelled: [],
+  disputed: [],
 };
 
 export function allowedTransitions(

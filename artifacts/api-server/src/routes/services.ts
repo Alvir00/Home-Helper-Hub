@@ -14,6 +14,15 @@ function serviceToResponse(s: typeof servicesTable.$inferSelect) {
     durationHours: s.durationHours,
     category: s.category,
     iconUrl: s.iconUrl ?? null,
+    nameAm: s.nameAm ?? null,
+    descriptionAm: s.descriptionAm ?? null,
+    imageUrl: s.imageUrl ?? null,
+    pricingType: s.pricingType,
+    basePrice: s.basePrice,
+    estimatedDurationMinutes: s.estimatedDurationMinutes,
+    minHours: s.minHours,
+    isActive: s.isActive,
+    sortOrder: s.sortOrder,
   };
 }
 

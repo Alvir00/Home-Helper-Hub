@@ -22,9 +22,11 @@ import { ArrowLeft } from "lucide-react";
  * is the only place the status can move forward.
  */
 const ADMIN_NEXT_STATUSES: Record<BookingStatus, BookingStatus[]> = {
-  [BookingStatus.pending]: [BookingStatus.confirmed, BookingStatus.cancelled],
-  [BookingStatus.confirmed]: [BookingStatus.in_progress, BookingStatus.cancelled],
-  [BookingStatus.in_progress]: [BookingStatus.completed, BookingStatus.cancelled],
+  [BookingStatus.pending]: [BookingStatus.confirmed, BookingStatus.assigned, BookingStatus.cancelled],
+  [BookingStatus.confirmed]: [BookingStatus.assigned, BookingStatus.in_progress, BookingStatus.cancelled],
+  [BookingStatus.assigned]: [BookingStatus.in_progress, BookingStatus.cancelled],
+  [BookingStatus.in_progress]: [BookingStatus.completed, BookingStatus.disputed, BookingStatus.cancelled],
+  [BookingStatus.disputed]: [BookingStatus.completed, BookingStatus.cancelled],
   [BookingStatus.completed]: [],
   [BookingStatus.cancelled]: [],
 };

@@ -11,5 +11,6 @@ export type UserRole = typeof UserRole[keyof typeof UserRole];
 
 export const UserRole = {
   household: 'household',
+  provider: 'provider',
   admin: 'admin',
 } as const;

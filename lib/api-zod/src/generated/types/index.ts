@@ -24,6 +24,8 @@ export * from './booking';
 export * from './bookingListResponse';
 export * from './bookingStatus';
 export * from './createBookingRequest';
+export * from './createBookingRequestBookingType';
+export * from './createBookingRequestPaymentMethod';
 export * from './createReviewRequest';
 export * from './createSubscriptionRequest';
 export * from './createWorkerRequest';

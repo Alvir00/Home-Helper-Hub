@@ -12,7 +12,9 @@ export type BookingStatus = typeof BookingStatus[keyof typeof BookingStatus];
 export const BookingStatus = {
   pending: 'pending',
   confirmed: 'confirmed',
+  assigned: 'assigned',
   in_progress: 'in_progress',
   completed: 'completed',
   cancelled: 'cancelled',
+  disputed: 'disputed',
 } as const;

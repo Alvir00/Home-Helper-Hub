@@ -5,11 +5,25 @@
  * Meraki on-demand home help service API
  * OpenAPI spec version: 0.1.0
  */
+import type { CreateBookingRequestBookingType } from './createBookingRequestBookingType';
+import type { CreateBookingRequestPaymentMethod } from './createBookingRequestPaymentMethod';
 
 export interface CreateBookingRequest {
   workerId: number;
   serviceId: number;
   scheduledDate: Date;
+  /**
+     * @minimum 1
+     * @maximum 24
+     */
+  hours?: number;
+  scheduledTime?: string;
+  bookingType?: CreateBookingRequestBookingType;
   address: string;
+  area?: string;
+  latitude?: number;
+  longitude?: number;
+  paymentMethod?: CreateBookingRequestPaymentMethod;
+  couponCode?: string;
   notes?: string;
 }

@@ -11,5 +11,6 @@ export type RegisterRequestRole = typeof RegisterRequestRole[keyof typeof Regist
 
 export const RegisterRequestRole = {
   household: 'household',
+  provider: 'provider',
   admin: 'admin',
 } as const;

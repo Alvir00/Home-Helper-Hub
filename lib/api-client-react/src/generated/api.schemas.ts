@@ -19,6 +19,7 @@ export type RegisterRequestRole = typeof RegisterRequestRole[keyof typeof Regist
 
 export const RegisterRequestRole = {
   household: 'household',
+  provider: 'provider',
   admin: 'admin',
 } as const;
 
@@ -42,6 +43,7 @@ export type UserRole = typeof UserRole[keyof typeof UserRole];
 
 export const UserRole = {
   household: 'household',
+  provider: 'provider',
   admin: 'admin',
 } as const;
 
@@ -73,6 +75,10 @@ export type ServiceCategory = typeof ServiceCategory[keyof typeof ServiceCategor
 export const ServiceCategory = {
   cleaning: 'cleaning',
   laundry: 'laundry',
+  kitchen: 'kitchen',
+  bathroom: 'bathroom',
+  coffee: 'coffee',
+  glass: 'glass',
   combined: 'combined',
 } as const;
 
@@ -84,6 +90,15 @@ export interface Service {
   durationHours: number;
   category: ServiceCategory;
   iconUrl?: string | null;
+  nameAm?: string | null;
+  descriptionAm?: string | null;
+  imageUrl?: string | null;
+  pricingType?: string | null;
+  basePrice?: number | null;
+  estimatedDurationMinutes?: number | null;
+  minHours?: number | null;
+  isActive?: boolean | null;
+  sortOrder?: number | null;
 }
 
 export type WorkerStatus = typeof WorkerStatus[keyof typeof WorkerStatus];
@@ -131,6 +146,7 @@ export type AdminUserRole = typeof AdminUserRole[keyof typeof AdminUserRole];
 
 export const AdminUserRole = {
   household: 'household',
+  provider: 'provider',
   admin: 'admin',
 } as const;
 
@@ -156,9 +172,11 @@ export type BookingStatus = typeof BookingStatus[keyof typeof BookingStatus];
 export const BookingStatus = {
   pending: 'pending',
   confirmed: 'confirmed',
+  assigned: 'assigned',
   in_progress: 'in_progress',
   completed: 'completed',
   cancelled: 'cancelled',
+  disputed: 'disputed',
 } as const;
 
 export interface Review {
@@ -182,6 +200,14 @@ export interface Booking {
   address: string;
   notes?: string | null;
   status: BookingStatus;
+  bookingNumber?: string | null;
+  scheduledTime?: string | null;
+  area?: string | null;
+  paymentMethod?: string | null;
+  paymentStatus?: string | null;
+  couponCode?: string | null;
+  baseAmount?: number | null;
+  discountAmount?: number | null;
   totalPrice: number;
   review?: Review | null;
   createdAt: string;
@@ -192,11 +218,39 @@ export interface BookingListResponse {
   total: number;
 }
 
+export type CreateBookingRequestBookingType = typeof CreateBookingRequestBookingType[keyof typeof CreateBookingRequestBookingType];
+
+
+export const CreateBookingRequestBookingType = {
+  instant: 'instant',
+  scheduled: 'scheduled',
+} as const;
+
+export type CreateBookingRequestPaymentMethod = typeof CreateBookingRequestPaymentMethod[keyof typeof CreateBookingRequestPaymentMethod];
+
+
+export const CreateBookingRequestPaymentMethod = {
+  cash: 'cash',
+  wallet: 'wallet',
+} as const;
+
 export interface CreateBookingRequest {
   workerId: number;
   serviceId: number;
   scheduledDate: string;
+  /**
+     * @minimum 1
+     * @maximum 24
+     */
+  hours?: number;
+  scheduledTime?: string;
+  bookingType?: CreateBookingRequestBookingType;
   address: string;
+  area?: string;
+  latitude?: number;
+  longitude?: number;
+  paymentMethod?: CreateBookingRequestPaymentMethod;
+  couponCode?: string;
   notes?: string;
 }
 

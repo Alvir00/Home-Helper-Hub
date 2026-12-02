@@ -7,6 +7,7 @@ import {
   servicesTable,
   workerServicesTable,
   usersTable,
+  couponsTable,
 } from "@workspace/db";
 import { eq, and, inArray, sql, gte, lte, desc } from "drizzle-orm";
 import { requireAuth } from "../middlewares/auth";
@@ -31,6 +32,8 @@ import {
   intervalsOverlap,
   type BookingStatusValue,
 } from "../lib/bookingPolicy";
+import { validateCoupon } from "../lib/coupons";
+import { notifyUser } from "../lib/notifications";
 
 const router = Router();
 
@@ -101,9 +104,20 @@ async function buildBookingResponse(booking: typeof bookingsTable.$inferSelect) 
         }
       : null,
     scheduledDate: booking.scheduledDate.toISOString(),
+    scheduledTime: booking.scheduledTime ?? null,
+    bookingNumber: booking.bookingNumber ?? null,
+    bookingType: booking.bookingType,
     address: booking.address,
+    area: booking.area ?? null,
     notes: booking.notes ?? null,
     status: booking.status,
+    baseAmount: booking.baseAmount ?? booking.totalPrice,
+    discountAmount: booking.discountAmount,
+    couponCode: booking.couponCode ?? null,
+    cancellationReason: booking.cancellationReason ?? null,
+    startedAt: booking.startedAt ? booking.startedAt.toISOString() : null,
+    completedAt: booking.completedAt ? booking.completedAt.toISOString() : null,
+    cancelledAt: booking.cancelledAt ? booking.cancelledAt.toISOString() : null,
     totalPrice: booking.totalPrice,
     paymentStatus: booking.paymentStatus,
     paymentMethod: booking.paymentMethod ?? null,
@@ -153,7 +167,21 @@ router.post("/bookings", requireAuth, bookingLimiter, async (req, res) => {
     return res.status(400).json({ error: "validation_error", message: parsed.error.message });
   }
 
-  const { workerId, serviceId, scheduledDate, address, notes } = parsed.data;
+  const {
+    workerId,
+    serviceId,
+    scheduledDate,
+    address,
+    notes,
+    hours,
+    scheduledTime,
+    bookingType = "scheduled",
+    area,
+    latitude,
+    longitude,
+    paymentMethod = "cash",
+    couponCode,
+  } = parsed.data;
 
   const trimmedAddress = address.trim();
   if (trimmedAddress.length < 5 || trimmedAddress.length > MAX_ADDRESS_LENGTH) {
@@ -169,6 +197,18 @@ router.post("/bookings", requireAuth, bookingLimiter, async (req, res) => {
 
   const [service] = await db.select().from(servicesTable).where(eq(servicesTable.id, serviceId)).limit(1);
   if (!service) return res.status(404).json({ error: "not_found", message: "Service not found" });
+
+  const bookingHours = hours ?? service.durationHours;
+  if (!Number.isFinite(bookingHours) || bookingHours < 1 || bookingHours > 24) {
+    return res.status(400).json({ error: "validation_error", message: "Hours must be between 1 and 24" });
+  }
+  if (bookingHours < service.minHours) {
+    return res.status(400).json({
+      error: "validation_error",
+      message: `${service.name} has a ${service.minHours}-hour minimum`,
+    });
+  }
+  const subtotal = Math.round(service.pricePerHour * bookingHours * 100) / 100;
 
   const [worker] = await db.select().from(workersTable).where(eq(workersTable.id, workerId)).limit(1);
   if (!worker || worker.status !== "approved") {
@@ -187,7 +227,7 @@ router.post("/bookings", requireAuth, bookingLimiter, async (req, res) => {
 
   // Reject overlapping slots so a worker cannot be double-booked.
   const requestedStart = scheduledDate.getTime();
-  const requestedEnd = bookingEndMs(scheduledDate, service.durationHours);
+  const requestedEnd = scheduledDate.getTime() + bookingHours * 60 * 60 * 1000;
   const nearby = await db
     .select({ id: bookingsTable.id, serviceId: bookingsTable.serviceId, scheduledDate: bookingsTable.scheduledDate })
     .from(bookingsTable)
@@ -221,21 +261,63 @@ router.post("/bookings", requireAuth, bookingLimiter, async (req, res) => {
     }
   }
 
-  const totalPrice = service.pricePerHour * service.durationHours;
+  const couponResult = await validateCoupon(couponCode, serviceId, subtotal);
+  if (couponCode?.trim() && !couponResult.valid) {
+    return res.status(400).json({
+      error: "invalid_coupon",
+      message: couponResult.reason ?? "Coupon is not valid",
+    });
+  }
+  const discountAmount = couponResult.discountAmount;
+  const totalPrice = Math.round((subtotal - discountAmount) * 100) / 100;
+
+  const now = new Date();
+  const bookingNumber = `MRK-${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}${String(now.getUTCDate()).padStart(2, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 
   const [booking] = await db
     .insert(bookingsTable)
     .values({
+      bookingNumber,
       userId: req.userId!,
       workerId,
       serviceId,
+      customerName: req.user?.name ?? null,
+      customerPhone: req.user?.phone ?? null,
+      providerName: worker.name,
+      serviceName: service.name,
+      serviceCategory: service.category,
       scheduledDate: new Date(scheduledDate),
+      scheduledTime: scheduledTime ?? null,
+      bookingType,
       address: trimmedAddress,
+      area: area ?? null,
+      latitude: latitude ?? null,
+      longitude: longitude ?? null,
       notes: trimmedNotes.length > 0 ? trimmedNotes : null,
       status: "pending",
+      baseAmount: subtotal,
+      discountAmount,
       totalPrice,
+      paymentMethod,
+      couponCode: couponResult.valid ? couponResult.coupon?.code ?? null : null,
     })
     .returning();
+
+  if (couponResult.coupon) {
+    await db
+      .update(couponsTable)
+      .set({ usedCount: sql`${couponsTable.usedCount} + 1` })
+      .where(eq(couponsTable.id, couponResult.coupon.id));
+  }
+
+  await notifyUser({
+    userId: req.userId!,
+    title: "Booking received",
+    message: `Your ${service.name} booking is pending confirmation.`,
+    type: "booking",
+    bookingId: booking.id,
+    actionUrl: `/app/bookings/${booking.id}`,
+  });
 
   // Confirmation emails are best-effort: a mail outage must never fail a
   // booking that has already been written to the database.
@@ -314,6 +396,10 @@ router.patch("/bookings/:id", requireAuth, async (req, res) => {
   }
 
   const nextStatus = parsed.data.status as BookingStatusValue;
+  const cancellationReason =
+    typeof (req.body as { cancellationReason?: unknown } | undefined)?.cancellationReason === "string"
+      ? String((req.body as { cancellationReason: string }).cancellationReason).trim().slice(0, 500)
+      : undefined;
 
   // Households may only cancel; confirming, starting, and completing a job are
   // operational decisions that must come from an administrator.
@@ -333,9 +419,16 @@ router.patch("/bookings/:id", requireAuth, async (req, res) => {
     });
   }
 
+  const statusStamp: Record<string, Partial<typeof bookingsTable.$inferInsert>> = {
+    assigned: { startedAt: null },
+    in_progress: { startedAt: new Date() },
+    completed: { completedAt: new Date() },
+    cancelled: { cancelledAt: new Date(), cancellationReason: cancellationReason ?? null },
+  };
+
   const [booking] = await db
     .update(bookingsTable)
-    .set({ status: nextStatus as any })
+    .set({ status: nextStatus as any, ...(statusStamp[nextStatus] ?? {}) })
     .where(eq(bookingsTable.id, id))
     .returning();
 
@@ -347,6 +440,15 @@ router.patch("/bookings/:id", requireAuth, async (req, res) => {
       .set({ completedBookings: sql`${workersTable.completedBookings} + 1` })
       .where(eq(workersTable.id, booking.workerId));
   }
+
+  void notifyUser({
+    userId: booking.userId,
+    title: `Booking ${nextStatus.replace("_", " ")}`,
+    message: `Booking #${booking.bookingNumber ?? booking.id} is now ${nextStatus.replace("_", " ")}.`,
+    type: "booking",
+    bookingId: booking.id,
+    actionUrl: `/app/bookings/${booking.id}`,
+  });
 
   const response = await buildBookingResponse(booking);
 
@@ -422,9 +524,22 @@ router.post("/bookings/:id/review", requireAuth, async (req, res) => {
     return res.status(409).json({ error: "review_exists", message: "This booking already has a review" });
   }
 
+  const [service] = await db
+    .select({ name: servicesTable.name })
+    .from(servicesTable)
+    .where(eq(servicesTable.id, booking.serviceId))
+    .limit(1);
+
   const [review] = await db
     .insert(reviewsTable)
-    .values({ bookingId: id, rating: parsed.data.rating, comment })
+    .values({
+      bookingId: id,
+      customerId: req.userId!,
+      providerId: booking.workerId,
+      serviceName: service?.name ?? null,
+      rating: parsed.data.rating,
+      comment,
+    })
     .returning();
 
   // Update worker rating
