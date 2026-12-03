@@ -54,6 +54,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [location] = useLocation();
   const close = () => setOpen(false);
+  // The landing page stays focused on services and booking: no helper promo.
+  const isLanding = location === "/" || location === "/app";
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
@@ -156,16 +158,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      {/* Mint announcement strip */}
-      <div className="announcement">
-        <div className="container mx-auto px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm">
-          <span className="new-badge">New</span>
-          <span>Helpers can now apply online — join the Meraki team.</span>
-          <Link href="/app/become-a-helper" className="font-medium text-primary underline underline-offset-2 hover:text-primary/80">
-            Read more →
-          </Link>
+      {/* Mint announcement strip — hidden on the clean landing page */}
+      {!isLanding && (
+        <div className="announcement">
+          <div className="container mx-auto px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm">
+            <span className="new-badge">New</span>
+            <span>Helpers can now apply online — join the Meraki team.</span>
+            <Link href="/app/become-a-helper" className="font-medium text-primary underline underline-offset-2 hover:text-primary/80">
+              Read more →
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
 
       <main className="flex-1 w-full">{children}</main>
 
@@ -194,8 +198,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="mb-3 text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[#BFEBD4]">Company</h3>
               <ul className="space-y-2 text-sm text-white/70">
-                <li><Link href="/app/workers" className="hover:text-white hover:underline">Our helpers</Link></li>
-                <li><Link href="/app/become-a-helper" className="hover:text-white hover:underline">Become a helper</Link></li>
+                {!isLanding && (
+                  <>
+                    <li><Link href="/app/workers" className="hover:text-white hover:underline">Our helpers</Link></li>
+                    <li><Link href="/app/become-a-helper" className="hover:text-white hover:underline">Become a helper</Link></li>
+                  </>
+                )}
                 <li><Link href="/app/book" className="hover:text-white hover:underline">Book a service</Link></li>
                 <li><Link href="/app/contact" className="hover:text-white hover:underline">Contact us</Link></li>
               </ul>
