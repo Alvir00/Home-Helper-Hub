@@ -5,31 +5,28 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-[510] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-action text-action-foreground hover:bg-action/90",
+          "bg-cta text-cta-foreground hover:bg-cta/90 shadow-sm",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
         outline:
-          "border border-border bg-panel text-ink hover:border-white/20 hover:bg-panel/80",
+          "border border-primary/40 bg-background text-primary hover:bg-accent",
         secondary:
-          "bg-panel text-ink border border-border hover:bg-panel/80",
-        ghost:
-          "border border-border bg-transparent text-muted-foreground hover:border-white/20 hover:text-ink",
-        glass:
-          "border border-border bg-panel text-ink hover:border-white/20 hover:bg-panel/80",
-        link: "text-action underline-offset-4 hover:underline",
-        dark: "bg-action text-action-foreground hover:bg-action/90",
-        deal: "border border-border bg-panel text-ink hover:border-white/20",
+          "bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+        deal: "bg-deal text-deal-foreground hover:bg-deal/90 shadow-sm",
+        dark: "bg-foreground text-background hover:bg-foreground/90",
       },
       size: {
-        default: "min-h-10 px-4 text-sm",
-        sm: "min-h-8 px-3 text-xs",
-        lg: "min-h-12 px-6 text-sm",
-        icon: "h-10 w-10 px-0",
+        default: "min-h-14 px-7 text-base",
+        sm: "min-h-10 px-5 text-sm",
+        lg: "min-h-14 px-8 text-base md:text-lg",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

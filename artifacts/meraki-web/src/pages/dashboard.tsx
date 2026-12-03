@@ -15,12 +15,12 @@ export default function Dashboard() {
 
   const getStatusColor = (status: BookingStatus) => {
     switch (status) {
-      case BookingStatus.confirmed: return "border border-border bg-panel text-ink";
-      case BookingStatus.completed: return "border border-action/30 bg-action/10 text-action";
+      case BookingStatus.confirmed: return "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300";
+      case BookingStatus.completed: return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300";
       case BookingStatus.pending: return "bg-coral text-coral-foreground";
-      case BookingStatus.in_progress: return "border border-border bg-panel text-muted-foreground";
-      case BookingStatus.cancelled: return "border border-destructive/30 bg-destructive/10 text-destructive";
-      default: return "border border-border bg-panel text-muted-foreground";
+      case BookingStatus.in_progress: return "bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300";
+      case BookingStatus.cancelled: return "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300";
+      default: return "bg-gray-100 text-gray-800";
     }
   };
 
@@ -102,7 +102,7 @@ export default function Dashboard() {
                   {summary.upcomingBookings.map((booking) => (
                     <div key={booking.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 border border-border rounded-xl bg-accent/30 gap-4">
                       <div className="flex items-center gap-4">
-                        <div className="h-12 w-12 rounded-lg bg-background flex flex-col items-center justify-center border ">
+                        <div className="h-12 w-12 rounded-lg bg-background flex flex-col items-center justify-center border shadow-sm">
                           <span className="text-xs font-medium text-muted-foreground uppercase">{format(new Date(booking.scheduledDate), 'MMM')}</span>
                           <span className="text-lg font-bold leading-none">{format(new Date(booking.scheduledDate), 'dd')}</span>
                         </div>
@@ -197,7 +197,7 @@ export default function Dashboard() {
               </Link>
               <Link href="/plans">
                 <Button variant="outline" className="w-full justify-start h-12">
-                  <ShieldCheck className="mr-3 h-5 w-5 text-action" />
+                  <ShieldCheck className="mr-3 h-5 w-5 text-emerald-500" />
                   Manage Subscription
                 </Button>
               </Link>

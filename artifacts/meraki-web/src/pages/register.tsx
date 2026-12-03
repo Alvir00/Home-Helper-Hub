@@ -52,7 +52,7 @@ export default function Register() {
       <div className="w-full max-w-sm">
         <Link href="/" className="flex items-center gap-2 mb-8">
           <Sparkles className="h-5 w-5 text-primary" />
-          <span className="font-bold text-xl text-ink tracking-[-0.04em]">Meraki</span>
+          <span className="font-bold text-xl text-primary tracking-widest">meraki</span>
         </Link>
 
         <h1 className="text-3xl font-bold tracking-tight mb-1">Create your account</h1>

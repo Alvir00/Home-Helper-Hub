@@ -129,8 +129,8 @@ export default function AdminUsers() {
                       variant="outline"
                       className={
                         user.role === "admin"
-                          ? "border-border bg-panel text-muted-foreground"
-                          : "border-action/30 bg-action/10 text-action"
+                          ? "border-purple-200 bg-purple-50 text-purple-700"
+                          : "border-emerald-200 bg-emerald-50 text-emerald-700"
                       }
                     >
                       {user.role}

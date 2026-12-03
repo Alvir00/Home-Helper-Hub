@@ -11,10 +11,10 @@ import { Button } from "@/components/ui/button";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bar: string; icon: React.ReactNode }> = {
   pending:   { label: "Pending",   color: "bg-coral text-coral-foreground", bar: "bg-coral", icon: <Clock className="h-3.5 w-3.5" /> },
-  confirmed: { label: "Confirmed", color: "border border-border bg-panel text-ink",     bar: "bg-action",   icon: <CheckCircle2 className="h-3.5 w-3.5" /> },
+  confirmed: { label: "Confirmed", color: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",     bar: "bg-blue-500",   icon: <CheckCircle2 className="h-3.5 w-3.5" /> },
   completed: { label: "Completed", color: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300", bar: "bg-green-500",  icon: <CheckCircle2 className="h-3.5 w-3.5" /> },
   cancelled: { label: "Cancelled", color: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",         bar: "bg-red-400",    icon: <XCircle className="h-3.5 w-3.5" /> },
-  in_progress:{ label: "In Progress", color: "border border-border bg-panel text-muted-foreground", bar: "bg-muted-foreground", icon: <RotateCcw className="h-3.5 w-3.5" /> },
+  in_progress:{ label: "In Progress", color: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300", bar: "bg-purple-500", icon: <RotateCcw className="h-3.5 w-3.5" /> },
 };
 
 function StatCard({
@@ -84,16 +84,16 @@ export default function AdminDashboard() {
           title="Revenue This Month"
           value={`ETB ${(summary?.revenueThisMonth ?? 0).toLocaleString()}`}
           sub="From completed bookings"
-          icon={<Banknote className="h-4 w-4 text-action" />}
-          accent="bg-action/10"
+          icon={<Banknote className="h-4 w-4 text-emerald-600" />}
+          accent="bg-emerald-100 dark:bg-emerald-900/30"
           isLoading={isLoading}
         />
         <StatCard
           title="Bookings Today"
           value={summary?.bookingsToday}
           sub="Scheduled for today"
-          icon={<CalendarClock className="h-4 w-4 text-action" />}
-          accent="bg-panel"
+          icon={<CalendarClock className="h-4 w-4 text-blue-600" />}
+          accent="bg-blue-100 dark:bg-blue-900/30"
           isLoading={isLoading}
         />
         <StatCard
@@ -118,8 +118,8 @@ export default function AdminDashboard() {
           title="Registered Users"
           value={summary?.totalUsers}
           sub={<span>{summary?.activeSubscriptions ?? 0} on subscriptions</span>}
-          icon={<Users className="h-4 w-4 text-destructive" />}
-          accent="bg-destructive/10"
+          icon={<Users className="h-4 w-4 text-rose-600" />}
+          accent="bg-rose-100 dark:bg-rose-900/30"
           isLoading={isLoading}
         />
       </div>
@@ -188,7 +188,7 @@ export default function AdminDashboard() {
               ? [...Array(4)].map((_, i) => <Skeleton key={i} className="h-12 w-full" />)
               : (summary?.topWorkers ?? []).map((w, i) => (
                   <div key={w.id} className="flex items-center gap-3">
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${i === 0 ? "bg-panel text-ink" : i === 1 ? "bg-panel text-ink" : i === 2 ? "bg-panel text-ink" : "bg-muted text-muted-foreground"}`}>
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${i === 0 ? "bg-amber-400 text-amber-900" : i === 1 ? "bg-slate-300 text-slate-700" : i === 2 ? "bg-orange-300 text-orange-900" : "bg-muted text-muted-foreground"}`}>
                       {i + 1}
                     </div>
                     {w.photoUrl ? (
@@ -296,13 +296,13 @@ export default function AdminDashboard() {
               <Link href="/admin/workers?status=pending">
                 <div className="flex items-center justify-between p-3 rounded-xl border hover:bg-accent/40 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-3">
-                    <div className="p-1.5 bg-action/10 text-action rounded-md">
+                    <div className="p-1.5 bg-amber-100 text-amber-600 rounded-lg dark:bg-amber-900/30">
                       <Users className="h-4 w-4" />
                     </div>
                     <span className="text-sm font-medium group-hover:text-primary transition-colors">Review Pending Workers</span>
                   </div>
                   {(summary?.pendingWorkers ?? 0) > 0 && (
-                    <Badge variant="outline" className="border border-border bg-panel text-muted-foreground border-border font-medium text-ink">
+                    <Badge variant="outline" className="bg-amber-100 text-amber-700 border-amber-200 font-bold dark:bg-amber-900/30 dark:text-amber-300">
                       {summary!.pendingWorkers}
                     </Badge>
                   )}
@@ -311,7 +311,7 @@ export default function AdminDashboard() {
               <Link href="/admin/users">
                 <div className="flex items-center justify-between p-3 rounded-xl border hover:bg-accent/40 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-3">
-                    <div className="p-1.5 bg-blue-100 text-action rounded-lg dark:bg-blue-900/30">
+                    <div className="p-1.5 bg-blue-100 text-blue-600 rounded-lg dark:bg-blue-900/30">
                       <Users className="h-4 w-4" />
                     </div>
                     <span className="text-sm font-medium group-hover:text-primary transition-colors">Manage Users</span>
