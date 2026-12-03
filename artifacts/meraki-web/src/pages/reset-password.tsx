@@ -86,7 +86,7 @@ export default function ResetPassword() {
 
   return (
     <div className="container flex items-center justify-center min-h-[calc(100vh-16rem)] py-12">
-      <Card className="w-full max-w-md border-border/60 shadow-lg">
+      <Card className="w-full max-w-md border-border/60 ">
         <CardHeader className="space-y-2 text-center pb-6">
           <div className="flex justify-center mb-2">
             <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">

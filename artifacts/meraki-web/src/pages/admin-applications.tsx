@@ -29,7 +29,7 @@ interface ApplicationsResponse {
 }
 
 const STATUS_STYLES: Record<WorkerApplication["status"], string> = {
-  pending: "bg-amber-100 text-amber-800",
+  pending: "border border-border bg-panel text-muted-foreground",
   approved: "bg-green-100 text-green-800",
   rejected: "bg-red-100 text-red-800",
 };

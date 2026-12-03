@@ -65,7 +65,7 @@ export default function Plans() {
                   key={plan.id}
                   className={cn(
                     "relative flex flex-col rounded-lg border bg-card p-6",
-                    plan.popular ? "border-primary shadow-md" : "border-border",
+                    plan.popular ? "border-primary " : "border-border",
                     activePlanId === plan.id ? "ring-2 ring-primary" : ""
                   )}
                 >
@@ -134,7 +134,7 @@ export default function Plans() {
               <Button size="lg" className="bg-deal text-deal-foreground hover:bg-deal/90 font-bold">Book a service <ArrowRight className="h-4 w-4" /></Button>
             </Link>
             <Link href="/register">
-              <Button size="lg" variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white font-semibold">Create free account</Button>
+              <Button size="lg" variant="outline" className="border-border bg-transparent text-ink hover:bg-panel hover:text-white font-semibold">Create free account</Button>
             </Link>
           </div>
         </div>

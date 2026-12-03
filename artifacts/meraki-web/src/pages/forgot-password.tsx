@@ -70,7 +70,7 @@ export default function ForgotPassword() {
 
   return (
     <div className="container flex items-center justify-center min-h-[calc(100vh-16rem)] py-12">
-      <Card className="w-full max-w-md border-border/60 shadow-lg">
+      <Card className="w-full max-w-md border-border/60 ">
         <CardHeader className="space-y-2 text-center pb-6">
           <div className="flex justify-center mb-2">
             <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -94,8 +94,8 @@ export default function ForgotPassword() {
                 shortly. The link expires in 1 hour.
               </p>
               {devResetToken && (
-                <div className="w-full rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-left">
-                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-amber-700">
+                <div className="w-full rounded-md border border-border bg-panel px-4 py-3 text-left">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-action">
                     Dev mode — click to reset
                   </p>
                   <Link

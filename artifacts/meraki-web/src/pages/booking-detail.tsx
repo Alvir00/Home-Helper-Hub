@@ -98,12 +98,12 @@ export default function BookingDetail() {
 
   const getStatusColor = (status: BookingStatus) => {
     switch (status) {
-      case BookingStatus.confirmed: return "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800";
-      case BookingStatus.completed: return "bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800";
+      case BookingStatus.confirmed: return "border border-border bg-panel text-ink";
+      case BookingStatus.completed: return "border border-action/30 bg-action/10 text-action";
       case BookingStatus.pending: return "bg-coral text-coral-foreground border-coral";
-      case BookingStatus.in_progress: return "bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800";
-      case BookingStatus.cancelled: return "bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-900/30 dark:text-rose-300 dark:border-rose-800";
-      default: return "bg-gray-100 text-gray-800";
+      case BookingStatus.in_progress: return "border border-border bg-panel text-muted-foreground";
+      case BookingStatus.cancelled: return "border border-destructive/30 bg-destructive/10 text-destructive";
+      default: return "border border-border bg-panel text-muted-foreground";
     }
   };
 
@@ -116,7 +116,7 @@ export default function BookingDetail() {
       <div className="grid md:grid-cols-3 gap-8">
         {/* Main Details */}
         <div className="md:col-span-2 space-y-6">
-          <Card className="border-border shadow-sm overflow-hidden">
+          <Card className="border-border  overflow-hidden">
             <div className={`h-2 w-full ${getStatusColor(booking.status).split(' ')[0]}`} />
             <CardHeader className="pb-4">
               <div className="flex justify-between items-start">
@@ -159,7 +159,7 @@ export default function BookingDetail() {
 
           {/* Review Section */}
           {booking.status === BookingStatus.completed && (
-            <Card className="border-border shadow-sm">
+            <Card className="border-border ">
               <CardHeader>
                 <CardTitle>Review Your Service</CardTitle>
                 <CardDescription>How did {booking.worker.name} do?</CardDescription>
@@ -229,7 +229,7 @@ export default function BookingDetail() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <Card className="border-border shadow-sm">
+          <Card className="border-border ">
             <CardHeader>
               <CardTitle className="text-lg">Your Professional</CardTitle>
             </CardHeader>
@@ -254,7 +254,7 @@ export default function BookingDetail() {
 
           {/* Actions */}
           {(booking.status === BookingStatus.pending || booking.status === BookingStatus.confirmed) && (
-            <Card className="border-rose-100 bg-rose-50/50 dark:border-rose-900/30 dark:bg-rose-900/10">
+            <Card className="border-rose-100 border border-destructive/20 bg-destructive/5">
               <CardContent className="p-4">
                 <Button 
                   variant="destructive" 

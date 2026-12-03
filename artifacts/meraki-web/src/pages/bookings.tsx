@@ -33,13 +33,13 @@ function statusColor(status: BookingStatus) {
     case BookingStatus.assigned:
       return "bg-accent text-primary";
     case BookingStatus.completed:
-      return "bg-emerald-100 text-emerald-800";
+      return "border border-action/30 bg-action/10 text-action";
     case BookingStatus.pending:
-      return "bg-amber-100 text-amber-800";
+      return "border border-border bg-panel text-muted-foreground";
     case BookingStatus.in_progress:
-      return "bg-purple-100 text-purple-800";
+      return "border border-border bg-panel text-ink";
     case BookingStatus.cancelled:
-      return "bg-rose-100 text-rose-800";
+      return "border border-destructive/30 bg-destructive/10 text-destructive";
     default:
       return "bg-muted text-muted-foreground";
   }

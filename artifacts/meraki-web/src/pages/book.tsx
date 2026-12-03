@@ -635,7 +635,7 @@ export default function Book() {
       </div>
 
       {/* Sticky step navigation */}
-      <div className="sticky bottom-0 z-20 border-t border-border bg-background/95 shadow-lg backdrop-blur-sm">
+      <div className="sticky bottom-0 z-20 border-t border-border bg-void/95 backdrop-blur-sm">
         <div className="container mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
           {step > 1 ? (
             <Button variant="outline" type="button" onClick={() => setStep((step - 1) as 1 | 2 | 3)} className="gap-2">

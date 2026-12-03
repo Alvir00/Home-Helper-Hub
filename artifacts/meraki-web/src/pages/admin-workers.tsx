@@ -356,9 +356,9 @@ export default function AdminWorkers() {
                     </TableCell>
                     <TableCell>
                       <Badge variant="outline" className={
-                        worker.status === WorkerStatus.approved ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400" :
+                        worker.status === WorkerStatus.approved ? "border border-action/30 bg-action/10 text-action" :
                         worker.status === WorkerStatus.pending  ? "border-coral bg-coral text-coral-foreground" :
-                        "border-rose-200 bg-rose-50 text-rose-700 dark:bg-rose-900/20 dark:text-rose-400"
+                        "border border-destructive/30 bg-destructive/10 text-destructive"
                       }>
                         {worker.status}
                       </Badge>
@@ -374,21 +374,21 @@ export default function AdminWorkers() {
                         </Button>
                         {worker.status === WorkerStatus.pending && (
                           <>
-                            <Button size="sm" variant="outline" className="h-8 border-emerald-200 text-emerald-700 hover:bg-emerald-50" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.approved)} disabled={updateStatusMutation.isPending}>
+                            <Button size="sm" variant="outline" className="h-8 border-border text-action hover:bg-panel" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.approved)} disabled={updateStatusMutation.isPending}>
                               <Check className="h-4 w-4 mr-1" /> Approve
                             </Button>
-                            <Button size="sm" variant="outline" className="h-8 border-rose-200 text-rose-700 hover:bg-rose-50" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.suspended)} disabled={updateStatusMutation.isPending}>
+                            <Button size="sm" variant="outline" className="h-8 border-border text-destructive hover:bg-panel" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.suspended)} disabled={updateStatusMutation.isPending}>
                               <X className="h-4 w-4" />
                             </Button>
                           </>
                         )}
                         {worker.status === WorkerStatus.approved && (
-                          <Button size="sm" variant="outline" className="h-8 border-rose-200 text-rose-700 hover:bg-rose-50" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.suspended)} disabled={updateStatusMutation.isPending}>
+                          <Button size="sm" variant="outline" className="h-8 border-border text-destructive hover:bg-panel" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.suspended)} disabled={updateStatusMutation.isPending}>
                             <ShieldAlert className="h-4 w-4 mr-1" /> Suspend
                           </Button>
                         )}
                         {worker.status === WorkerStatus.suspended && (
-                          <Button size="sm" variant="outline" className="h-8 border-emerald-200 text-emerald-700 hover:bg-emerald-50" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.approved)} disabled={updateStatusMutation.isPending}>
+                          <Button size="sm" variant="outline" className="h-8 border-border text-action hover:bg-panel" onClick={() => handleUpdateStatus(worker.id, WorkerStatus.approved)} disabled={updateStatusMutation.isPending}>
                             <Check className="h-4 w-4 mr-1" /> Reactivate
                           </Button>
                         )}

@@ -39,7 +39,12 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  /* Meraki green palette */
+  /* Meraki dark-native tokens */
+  --color-void: hsl(var(--void));
+  --color-panel: hsl(var(--panel));
+  --color-ink: hsl(var(--ink));
+  --color-action: hsl(var(--action));
+  --color-action-foreground: hsl(var(--action-foreground));
   --color-brand: hsl(var(--brand));
   --color-brand-foreground: hsl(var(--brand-foreground));
   --color-cta: hsl(var(--cta));
@@ -72,92 +77,93 @@
   --font-mono: var(--app-font-mono);
   --font-display: var(--app-font-display);
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 4px);
-  --radius-xl: calc(var(--radius) + 8px);
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
 }
 
-/* LIGHT — Meraki green: white canvas, emerald actions, forest dark sections */
 :root {
-  --button-outline: rgba(0,0,0, .12);
-  --badge-outline: rgba(0,0,0, .06);
-  --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .04);
-  --elevate-2: rgba(0,0,0, .08);
+  --button-outline: rgba(255, 255, 255, 0.08);
+  --badge-outline: rgba(255, 255, 255, 0.06);
+  --opaque-button-border-intensity: 8;
+  --elevate-1: rgba(255, 255, 255, 0.03);
+  --elevate-2: rgba(255, 255, 255, 0.06);
 
-  --background: 0 0% 100%;
-  --foreground: 0 0% 7%;
-  --border: 0 0% 89%;
+  /* Void / panel / ink / accent */
+  --void: 210 11% 4%;
+  --panel: 220 14% 10%;
+  --ink: 180 20% 97%;
+  --action: 234 56% 60%;
+  --action-foreground: 0 0% 100%;
 
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 7%;
-  --card-border: 0 0% 89%;
+  --background: var(--void);
+  --foreground: var(--ink);
+  --border: 0 0% 100% / 0.08;
 
-  --sidebar: 0 0% 98%;
-  --sidebar-foreground: 0 0% 7%;
-  --sidebar-border: 0 0% 89%;
-  --sidebar-primary: 147 83% 26%;
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --card-border: 0 0% 100% / 0.08;
+
+  --sidebar: var(--void);
+  --sidebar-foreground: var(--ink);
+  --sidebar-border: 0 0% 100% / 0.08;
+  --sidebar-primary: var(--action);
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 146 45% 95%;
-  --sidebar-accent-foreground: 155 100% 10%;
-  --sidebar-ring: 156 100% 42%;
+  --sidebar-accent: var(--panel);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-ring: var(--action);
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 7%;
-  --popover-border: 0 0% 89%;
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --popover-border: 0 0% 100% / 0.08;
 
-  /* Text/link green — dark enough to read on white (#0B7A3E) */
-  --primary: 147 83% 26%;
+  --primary: var(--action);
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 0 0% 96%;
-  --secondary-foreground: 0 0% 7%;
+  --secondary: var(--panel);
+  --secondary-foreground: var(--ink);
 
-  --muted: 146 45% 95%;
-  --muted-foreground: 0 0% 29%;
+  --muted: var(--panel);
+  --muted-foreground: 218 12% 57%;
 
-  --accent: 146 45% 95%;
-  --accent-foreground: 155 100% 10%;
+  --accent: var(--panel);
+  --accent-foreground: var(--ink);
 
-  --destructive: 0 72% 42%;
+  --destructive: 0 62% 52%;
   --destructive-foreground: 0 0% 100%;
 
-  --input: 0 0% 89%;
-  --ring: 156 100% 42%;
+  --input: 0 0% 100% / 0.1;
+  --ring: var(--action);
 
-  /* Emerald action colour (#00D47E) with near-black text (#111111) */
-  --cta: 156 100% 42%;
-  --cta-foreground: 0 0% 7%;
+  --cta: var(--action);
+  --cta-foreground: 0 0% 100%;
 
-  /* Dark forest green (#00351F) for dark sections, footer and ratings */
-  --brand: 155 100% 10%;
-  --brand-foreground: 0 0% 100%;
-  /* Savings badges use light mint (#EEF8F2) */
-  --deal: 146 45% 95%;
-  --deal-foreground: 155 100% 10%;
-  --success: 147 83% 26%;
-  --star: 155 100% 10%;
-  --navy: 155 100% 10%;
+  --brand: var(--panel);
+  --brand-foreground: var(--ink);
+  --deal: var(--panel);
+  --deal-foreground: var(--ink);
+  --success: var(--action);
+  --star: var(--action);
+  --navy: var(--panel);
 
-  --chart-1: 156 100% 42%;
-  --chart-2: 155 100% 10%;
-  --chart-3: 147 83% 26%;
-  --chart-4: 146 45% 95%;
-  --chart-5: 0 72% 42%;
+  --chart-1: 234 56% 60%;
+  --chart-2: 218 12% 57%;
+  --chart-3: 220 14% 18%;
+  --chart-4: 0 0% 100% / 0.16;
+  --chart-5: 0 62% 52%;
 
-  --app-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --app-font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --app-font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* Soft, modern radii; buttons override this with a pill shape */
-  --radius: .75rem;
+  --app-font-mono: 'Berkeley Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --app-font-display: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
-  --shadow-md: 0 2px 8px 0 rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 4px 16px 0 rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 8px 24px 0 rgb(0 0 0 / 0.12);
+  --radius: 12px;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
 
   --tracking-normal: 0em;
   --spacing: 0.25rem;
@@ -171,120 +177,85 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
-.dark {
-  --button-outline: rgba(255,255,255, .12);
-  --badge-outline: rgba(255,255,255, .06);
-  --opaque-button-border-intensity: 9;
-  --elevate-1: rgba(255,255,255, .05);
-  --elevate-2: rgba(255,255,255, .1);
-
-  --background: 155 30% 7%;
-  --foreground: 0 0% 96%;
-  --border: 155 20% 22%;
-  --card: 155 25% 10%;
-  --card-foreground: 0 0% 96%;
-  --card-border: 155 20% 22%;
-  --sidebar: 155 30% 7%;
-  --sidebar-foreground: 0 0% 96%;
-  --sidebar-border: 155 20% 22%;
-  --sidebar-primary: 156 100% 42%;
-  --sidebar-primary-foreground: 155 45% 7%;
-  --sidebar-accent: 155 25% 18%;
-  --sidebar-accent-foreground: 0 0% 96%;
-  --sidebar-ring: 156 100% 42%;
-  --popover: 155 25% 10%;
-  --popover-foreground: 0 0% 96%;
-  --popover-border: 155 20% 22%;
-  --primary: 156 100% 45%;
-  --primary-foreground: 155 45% 7%;
-  --secondary: 155 25% 18%;
-  --secondary-foreground: 0 0% 96%;
-  --muted: 155 25% 18%;
-  --muted-foreground: 155 10% 68%;
-  --accent: 155 25% 18%;
-  --accent-foreground: 0 0% 96%;
-  --destructive: 0 62% 45%;
-  --destructive-foreground: 0 0% 100%;
-  --input: 155 20% 22%;
-  --ring: 156 100% 42%;
-  --cta: 156 100% 42%;
-  --cta-foreground: 155 45% 7%;
-  --brand: 155 60% 14%;
-  --brand-foreground: 0 0% 100%;
-  --deal: 146 40% 22%;
-  --deal-foreground: 146 45% 95%;
-  --success: 156 100% 45%;
-  --star: 156 100% 42%;
-  --navy: 155 60% 14%;
-  --chart-1: 156 100% 42%;
-  --chart-2: 147 60% 35%;
-  --chart-3: 146 40% 22%;
-  --chart-4: 155 25% 18%;
-  --chart-5: 0 62% 45%;
-}
-
 @layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    background: hsl(var(--void));
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: hsl(var(--action) / 0.3);
+    color: hsl(var(--ink));
   }
 }
 
 @layer components {
-  /* Forest-green numeric score tile with white text. */
   .rating-badge {
-    @apply inline-flex items-center justify-center bg-brand text-brand-foreground font-bold rounded-md;
+    @apply inline-flex items-center justify-center rounded border border-border bg-panel font-mono font-medium text-ink;
   }
 
-  /* Savings badge: light mint with dark forest text. */
   .deal-badge {
-    @apply inline-flex items-center gap-1 bg-deal text-deal-foreground font-bold rounded-sm;
+    @apply inline-flex items-center gap-1 rounded border border-border bg-panel px-2 py-0.5 font-mono text-[11px] font-medium text-ink;
   }
 
-  /* Small monospace eyebrow above marketing headings. */
+  /* 11px mono meta label, uppercase, +0.06em tracking. */
+  .meta-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted-foreground;
+  }
+
+  .meta-label-accent {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-action;
+  }
+
+  /* Legacy eyebrow alias. */
   .eyebrow {
-    @apply font-mono text-xs md:text-sm font-medium uppercase tracking-[0.18em] text-foreground;
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-muted-foreground;
   }
 
-  /* Bright-emerald NEW badge with dark monospace caps. */
-  .new-badge {
-    @apply inline-flex items-center rounded-md bg-cta px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-cta-foreground;
-  }
-
-  /* The big, tight, centered marketing headline. */
   .display-title {
-    @apply text-center font-medium leading-[0.95] tracking-[-0.02em] text-foreground;
-    font-size: clamp(3rem, 8vw, 3.5rem);
+    @apply text-center font-normal leading-[1.02] tracking-[-0.04em] text-ink;
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    font-weight: 590;
   }
 
   .section-title {
-    @apply text-center font-medium leading-[1.05] tracking-[-0.02em] text-foreground;
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    @apply text-center leading-[1.2] tracking-[-0.03em] text-ink;
+    font-size: 24px;
+    font-weight: 510;
   }
 
   .body-lead {
-    @apply mx-auto max-w-2xl text-center text-lg leading-[1.6] text-muted-foreground;
+    @apply mx-auto max-w-xl text-center text-sm leading-relaxed text-muted-foreground;
   }
 
-  /* Mint announcement strip directly below the header. */
-  .announcement {
-    @apply border-b border-[#BFEBD4] bg-[#EEF8F2] text-foreground;
+  /* Quiet panel card: hairline border, no shadow. */
+  .panel-card {
+    @apply rounded-lg border border-border bg-panel;
   }
 
-  /* Dark forest band used for the footer and statement sections. */
-  .dark-section {
-    @apply bg-brand text-white;
+  .hairline {
+    @apply border border-border;
+  }
+
+  .pill {
+    @apply rounded-full;
   }
 
   .hover-lift {
-    transition: box-shadow 150ms ease, border-color 150ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease;
   }
   .hover-lift:hover {
-    box-shadow: 0 4px 16px 0 rgb(0 0 0 / 0.08);
-    border-color: hsl(var(--primary) / 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
   }
 
   @media (prefers-reduced-motion: reduce) {

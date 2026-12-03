@@ -46,17 +46,17 @@ export default function Login() {
   return (
     <div className="flex min-h-[calc(100vh-64px)]">
       {/* ── Left brand panel ── */}
-      <div className="hidden lg:flex lg:w-[46%] bg-primary flex-col justify-between px-12 py-14 relative overflow-hidden">
+      <div className="relative hidden overflow-hidden bg-panel lg:flex lg:w-[46%] flex-col justify-between px-12 py-14">
         <div
-          className="absolute inset-0 opacity-20 bg-center bg-cover"
-          style={{ backgroundImage: "url('/service-cleaning.png')" }}
+          className="absolute inset-0 bg-cover bg-center opacity-10"
+          style={{ backgroundImage: "url('/service-cleaning.jpg')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/80 to-primary" />
+        <div className="absolute inset-0 bg-panel/80" />
 
         <div className="relative z-10">
           <Link href="/" className="flex items-center gap-2">
             <Sparkles className="h-6 w-6 text-white" />
-            <span className="font-bold text-xl text-white tracking-widest">meraki</span>
+            <span className="font-bold text-xl text-white tracking-[-0.04em]">Meraki</span>
           </Link>
         </div>
 
@@ -70,7 +70,7 @@ export default function Login() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm p-5">
+          <div className="rounded-lg border border-border bg-panel p-5">
             <div className="flex gap-1 mb-3">
               {Array(5).fill(0).map((_, i) => (
                 <Star key={i} className="h-4 w-4 fill-star text-star" />
@@ -80,7 +80,7 @@ export default function Login() {
               "{TESTIMONIAL.text}"
             </p>
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-white/25 flex items-center justify-center text-white text-xs font-bold">
+              <div className="w-9 h-9 rounded-full bg-panel flex items-center justify-center text-white text-xs font-bold">
                 {TESTIMONIAL.initials}
               </div>
               <div>
@@ -106,7 +106,7 @@ export default function Login() {
         <div className="w-full max-w-sm">
           <Link href="/" className="lg:hidden flex items-center gap-2 mb-8">
             <Sparkles className="h-5 w-5 text-primary" />
-            <span className="font-bold text-xl text-primary tracking-widest">meraki</span>
+            <span className="font-bold text-xl text-ink tracking-[-0.04em]">Meraki</span>
           </Link>
 
           <h1 className="text-3xl font-bold tracking-tight mb-1">Welcome back</h1>

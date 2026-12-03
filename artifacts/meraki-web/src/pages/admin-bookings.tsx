@@ -77,11 +77,11 @@ export default function AdminBookings() {
 
   const getStatusColor = (status: BookingStatus) => {
     switch (status) {
-      case BookingStatus.confirmed: return "border-blue-200 bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400";
-      case BookingStatus.completed: return "border-emerald-200 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400";
+      case BookingStatus.confirmed: return "border border-border bg-panel text-ink";
+      case BookingStatus.completed: return "border border-action/30 bg-action/10 text-action";
       case BookingStatus.pending: return "border-coral bg-coral text-coral-foreground";
-      case BookingStatus.in_progress: return "border-purple-200 bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-400";
-      case BookingStatus.cancelled: return "border-rose-200 bg-rose-50 text-rose-700 dark:bg-rose-900/20 dark:text-rose-400";
+      case BookingStatus.in_progress: return "border border-border bg-panel text-muted-foreground";
+      case BookingStatus.cancelled: return "border border-destructive/30 bg-destructive/10 text-destructive";
       default: return "";
     }
   };

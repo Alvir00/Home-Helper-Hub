@@ -117,7 +117,7 @@ export default function Contact() {
             <Button className="bg-deal text-deal-foreground hover:bg-deal/90">Book a service</Button>
           </Link>
           <Link href="/become-a-helper">
-            <Button variant="outline" className="border-white/40 bg-transparent text-white hover:bg-white/10">
+            <Button variant="outline" className="border-border bg-transparent text-ink hover:bg-panel">
               Become a helper
             </Button>
           </Link>
