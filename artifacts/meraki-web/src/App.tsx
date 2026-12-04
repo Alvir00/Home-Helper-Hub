@@ -14,6 +14,7 @@ import Register from "@/pages/register";
 import ForgotPassword from "@/pages/forgot-password";
 import ResetPassword from "@/pages/reset-password";
 import Services from "@/pages/services";
+import ServiceDetail from "@/pages/service-detail";
 import Workers from "@/pages/workers";
 import WorkerDetail from "@/pages/worker-detail";
 import Book from "@/pages/book";
@@ -66,6 +67,7 @@ function Router() {
         {/* Mobile-first customer app (same screens under /app) */}
         <Route path="/app" component={Home} />
         <Route path="/app/services" component={Services} />
+        <Route path="/app/services/:id" component={ServiceDetail} />
         <Route path="/app/workers" component={Workers} />
         <Route path="/app/workers/:id" component={WorkerDetail} />
         <Route path="/app/plans" component={Plans} />

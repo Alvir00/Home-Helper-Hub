@@ -253,7 +253,7 @@ export default function Home() {
             {servicesLoading
               ? Array(6).fill(0).map((_, i) => <Skeleton key={i} className="h-72 w-full rounded-lg" />)
               : services?.map((service) => (
-                  <Link key={service.id} href={`/app/book?service=${service.id}`}
+                  <Link key={service.id} href={`/app/services/${service.id}`}
                     className="hover-lift group overflow-hidden rounded-lg border border-border bg-card">
                     <div className="h-40 overflow-hidden bg-muted">
                       <img src={service.imageUrl ?? serviceImageMap[service.name] ?? "/service-cleaning.jpg"}

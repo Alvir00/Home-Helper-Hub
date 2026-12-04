@@ -83,6 +83,10 @@ export default function Book() {
   const urlParams = new URLSearchParams(window.location.search);
   const initialService = urlParams.get("service") || "";
   const initialWorker = urlParams.get("worker") || "";
+  const requestedHours = Number(urlParams.get("hours"));
+  const initialHours = Number.isFinite(requestedHours) && requestedHours >= 1 && requestedHours <= 24
+    ? Math.round(requestedHours)
+    : 2;
 
   const { data: me } = useGetMe({
     query: { queryKey: getGetMeQueryKey(), enabled: isAuthenticated },
@@ -97,7 +101,7 @@ export default function Book() {
     defaultValues: {
       serviceId: initialService,
       workerId: initialWorker,
-      hours: 2,
+      hours: initialHours,
       neighborhood: savedNeighborhood,
       addressDetail: savedAddressDetail,
       paymentMethod: "cash",
@@ -116,12 +120,19 @@ export default function Book() {
   const selectedWorkerId = form.watch("workerId");
   const selectedDate = form.watch("scheduledDate");
   const hours = form.watch("hours");
+
   const couponCode = form.watch("couponCode");
   const paymentMethod = form.watch("paymentMethod");
 
   const { data: services } = useListServices({
     query: { queryKey: getListServicesQueryKey() },
   });
+
+  useEffect(() => {
+    const selected = services?.find((s) => s.id.toString() === selectedServiceId);
+    const minimum = selected?.minHours ?? 2;
+    if (selected && hours < minimum) form.setValue("hours", minimum);
+  }, [selectedServiceId, services, hours]); // eslint-disable-line react-hooks/exhaustive-deps
   const { data: workersData } = useListWorkers(
     { serviceId: selectedServiceId ? Number(selectedServiceId) : undefined },
     {

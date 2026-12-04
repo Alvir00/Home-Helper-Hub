@@ -71,7 +71,7 @@ export default function Services() {
                         <CheckCircle2 className="h-4 w-4 text-success" /> All supplies included
                       </div>
                     </div>
-                    <Link href={`/book?service=${s.id}`} className="mt-4">
+                    <Link href={`/app/services/${s.id}`} className="mt-4">
                       <Button className="w-full font-bold">Book this service <ArrowRight className="h-4 w-4" /></Button>
                     </Link>
                   </div>
