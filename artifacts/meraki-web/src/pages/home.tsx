@@ -18,7 +18,7 @@ import {
 } from "@workspace/api-client-react";
 import {
   Search, ShieldCheck, CalendarCheck2, Wallet, Tag, ArrowRight,
-  CalendarIcon, Clock, Check,
+  CalendarIcon, Clock, Check, Star, BadgeCheck,
 } from "lucide-react";
 import { serviceImageMap, Price, DealBadge } from "@/components/booking";
 
@@ -148,33 +148,77 @@ export default function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Search-first hero */}
-      <section className="bg-background">
-        <div className="container mx-auto px-4 md:px-6 pt-10 pb-10 md:pt-14 md:pb-12">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-4">Home help, sorted</p>
-            <h1 className="text-left text-4xl font-semibold leading-[1.05] tracking-[-0.02em] md:text-5xl">
-              A cleaner home. More time for you.
-            </h1>
-            <p className="mt-4 max-w-2xl text-left text-lg leading-relaxed text-muted-foreground">
-              Verified professionals, clear hourly prices, and payment after the job
-              {minPrice !== null ? <> — from <span className="font-semibold text-primary">ETB {minPrice}/hr</span></> : null}.
-              Book in a couple of minutes.
-            </p>
+      {/* Inviting editorial hero with a floating booking-style search bar */}
+      <section className="relative overflow-hidden bg-[#EEF8F2]">
+        <div className="container mx-auto px-4 md:px-6 pt-10 pb-16 md:pt-16 md:pb-24">
+          <div className="grid items-center gap-8 md:grid-cols-[1.05fr_0.95fr] md:gap-12">
+            <div>
+              <p className="eyebrow mb-5">Home help · Addis Ababa</p>
+              <h1 className="text-left text-4xl font-semibold leading-[1.02] tracking-[-0.03em] md:text-5xl lg:text-[3.5rem]">
+                Come home to a cleaner, calmer space.
+              </h1>
+              <p className="mt-5 max-w-xl text-left text-lg leading-relaxed text-muted-foreground">
+                Book trusted cleaning and laundry professionals by the hour. Clear prices in ETB,
+                verified helpers, and payment only after the job is done.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/app/book">
+                  <Button variant="dark" size="lg">Book a service <ArrowRight className="h-5 w-5" /></Button>
+                </Link>
+                <Link href="/app/services">
+                  <Button variant="outline" size="lg">Explore services</Button>
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+                  <BadgeCheck className="h-5 w-5 text-primary" /> Vetted professionals
+                </span>
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+                  <Star className="h-5 w-5 fill-star text-star" /> 4.9 average rating
+                </span>
+                {minPrice !== null && (
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+                    <Tag className="h-5 w-5 text-primary" /> From ETB {minPrice}/hr
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-lg">
+              <div className="overflow-hidden rounded-2xl border border-white/60 shadow-xl">
+                <img
+                  src="/hero-interior.jpg"
+                  alt="A bright, freshly cleaned Addis Ababa home"
+                  width={1200}
+                  height={900}
+                  className="h-72 w-full object-cover sm:h-96"
+                />
+              </div>
+              <div className="absolute -bottom-5 left-4 right-4 rounded-xl border border-border bg-background/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-6 sm:w-64">
+                <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand text-xs font-bold text-white">4.9</span>
+                  Loved by local households
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">Reliable, careful and right on time.</p>
+              </div>
+            </div>
           </div>
-          <div className="mt-8 max-w-5xl"><SearchWidget /></div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/app/book">
-              <Button variant="dark">Book a service <ArrowRight className="h-4 w-4" /></Button>
-            </Link>
-            <Link href="/app/services"><Button variant="outline">See prices</Button></Link>
+
+          {/* Booking.com-style search bar, floating over the hero edge */}
+          <div className="relative z-10 mx-auto mt-10 max-w-6xl md:-mb-10">
+            <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-foreground/70">
+              Find your clean — service, area and time
+            </p>
+            <SearchWidget />
           </div>
         </div>
       </section>
 
       {/* Trust strip */}
-      <section className="border-b border-border bg-background">
-        <div className="container mx-auto px-4 md:px-6 py-5">
+      <section className="border-b border-border bg-background pt-14 md:pt-20">
+        <div className="container mx-auto px-4 md:px-6 pb-5">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {TRUST.map((t) => {
               const Icon = t.icon;
